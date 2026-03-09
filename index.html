@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fikkstoreee • Jual Beli Akun Game</title>
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5649c0;
+            --secondary: #00cec9;
+            --dark: #1e272e;
+            --darker: #151e26;
+            --light: #f5f6fa;
+            --gray: #808e9b;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: #fff;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--darker);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            font-size: 1rem;
+            background: var(--secondary);
+            -webkit-text-fill-color: var(--darker);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            margin-left: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background: var(--primary);
+        }
+
+        .btn-register {
+            background: var(--primary);
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-register:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            padding: 4rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            border-bottom: 1px solid #2f3d47;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content .highlight {
+            color: var(--secondary);
+        }
+
+        .hero-content p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .hero-image i {
+            font-size: 15rem;
+            color: var(--primary);
+            opacity: 0.8;
+        }
+
+        /* Search & Filter */
+        .search-section {
+            padding: 2rem 5%;
+            background: var(--darker);
+        }
+
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box {
+            flex: 2;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: none;
+            background: var(--dark);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .filter-box {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-box select {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            background: var(--dark);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .category-tags {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .category-tag {
+            padding: 0.5rem 1.2rem;
+            background: var(--dark);
+            border-radius: 20px;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .category-tag:hover,
+        .category-tag.active {
+            background: var(--primary);
+        }
+
+        /* Game Listings */
+        .listings-section {
+            padding: 3rem 5%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .section-header h2 span {
+            color: var(--secondary);
+            font-size: 1rem;
+            background: rgba(0, 206, 201, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            margin-left: 1rem;
+        }
+
+        .view-all {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Grid Cards */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: var(--darker);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #2f3d47;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
+            border-color: var(--primary);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            text-align: center;
+        }
+
+        .card-header i {
+            font-size: 3rem;
+            color: #fff;
+        }
+
+        .card-header h3 {
+            margin-top: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .account-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #2f3d47;
+        }
+
+        .account-detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .badge {
+            background: rgba(0, 206, 201, 0.2);
+            color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 1rem 0;
+        }
+
+        .price-tag small {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: normal;
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--primary);
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-buy:hover {
+            background: var(--primary-dark);
+        }
+
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .seller-info i {
+            color: var(--secondary);
+        }
+
+        /* Featured Games */
+        .featured-section {
+            padding: 3rem 5%;
+            background: var(--darker);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .featured-item {
+            background: var(--dark);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .featured-item:hover {
+            background: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .featured-item i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .featured-item:hover i {
+            color: #fff;
+        }
+
+        .featured-item h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .featured-item:hover p {
+            color: #fff;
+        }
+
+        /* How It Works */
+        .howto-section {
+            padding: 3rem 5%;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--darker);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin: 0 auto 1rem;
+        }
+
+        .step-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .step-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .step-card p {
+            color: var(--gray);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 3rem 5% 1rem;
+            margin-top: 3rem;
+            border-top: 1px solid #2f3d47;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #2f3d47;
+            color: var(--gray);
+        }
+
+        /* Modal Login */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--darker);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--gray);
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: var(--dark);
+            border: 1px solid #2f3d47;
+            border-radius: 5px;
+            color: #fff;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .modal-footer {
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .modal-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 3000;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                bottom: 0;
+                opacity: 0;
+            }
+            to {
+                bottom: 30px;
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-image i {
+                font-size: 8rem;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            Fikkstoreee <span>ORI</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active" onclick="scrollToSection('home')">Beranda</a>
+            <a href="#" onclick="scrollToSection('listings')">Akun Game</a>
+            <a href="#" onclick="scrollToSection('featured')">Top Up</a>
+            <a href="#" onclick="scrollToSection('howto')">Jasa</a>
+            <a href="#" onclick="scrollToSection('footer')">Tentang</a>
+            <button class="btn-login" onclick="openModal('login')">Masuk</button>
+            <button class="btn-register" onclick="openModal('register')">Daftar</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Jual Beli Akun Game <span class="highlight">Aman & Terpercaya</span></h1>
+            <p>Tempatnya para gamer mencari akun premium dengan harga terbaik. Dari Mobile Legends, Free Fire, PUBG, Genshin Impact, dan banyak lagi!</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Akun Terjual</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5K+</div>
+                    <div class="stat-label">Penjual Aktif</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Transaksi Aman</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-gamepad"></i>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Cari akun game, item, atau penjual..." onkeyup="searchGames()">
+            </div>
+            <div class="filter-box">
+                <select id="gameFilter" onchange="filterGames()">
+                    <option value="all">Semua Game</option>
+                    <option value="ml">Mobile Legends</option>
+                    <option value="ff">Free Fire</option>
+                    <option value="pubg">PUBG Mobile</option>
+                    <option value="genshin">Genshin Impact</option>
+                    <option value="valorant">Valorant</option>
+                </select>
+            </div>
+            <div class="filter-box">
+                <select id="sortFilter" onchange="sortGames()">
+                    <option value="default">Urutkan</option>
+                    <option value="priceLow">Harga Terendah</option>
+                    <option value="priceHigh">Harga Tertinggi</option>
+                    <option value="newest">Terbaru</option>
+                    <option value="rating">Rating Tertinggi</option>
+                </select>
+            </div>
+        </div>
+        <div class="category-tags">
+            <span class="category-tag active" onclick="filterCategory('all', this)">Semua</span>
+            <span class="category-tag" onclick="filterCategory('ml', this)">Mobile Legends</span>
+            <span class="category-tag" onclick="filterCategory('ff', this)">Free Fire</span>
+            <span c
